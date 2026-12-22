@@ -1,0 +1,396 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}\fi
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\title{New Skew-Symmetric Quaternary Conference Matrices\\
+and Five Skew Hadamard Matrices of Orders Below 10,000}
+\author{Jesse Clark\\[2pt]\normalsize Celeris AI}
+\hypersetup{
+  pdftitle={New Skew-Symmetric Quaternary Conference Matrices and Five Skew Hadamard Matrices of Orders Below 10,000},
+  pdfauthor={Jesse Clark},
+  pdfsubject={Combinatorial designs, quaternary conference matrices, and skew Hadamard matrices}
+}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct six new circulant quadruples of $\{\pm 1\}$-sequences of odd lengths
+$t = 49$, $97$, $113$, $163$, $241$, and $309$ with two skew blocks and zero aggregate periodic
+autocorrelation at all nonzero shifts. Each quadruple yields a skew-symmetric quaternary
+conference matrix of order $k = 2t = 98$, $194$, $226$, $326$, $482$, and $618$, respectively.
+In particular, $k = 98$ resolves the smallest open order for skew-symmetric quaternary
+conference matrices listed in Table~3 of the December~2026 survey by \DJ okovi\'c,
+Kotsireas, Kumar, \'O~Cath\'ain, and Seberry (\texttt{arXiv:2612.12658v1}).
+Applying Kline's Theorem~4 with Pender's quartic array produces five previously open
+skew Hadamard matrices of order at most $10{,}000$, namely
+\[
+3880 = 8 \cdot 485,\quad
+7416 = 8 \cdot 927,\quad
+8536 = 8 \cdot 1067,\quad
+9640 = 8 \cdot 1205,\quad
+9944 = 8 \cdot 1243,
+\]
+updating the Table~6 $\mathrm{sk}$ entries of \cite{DKOCS26} for
+$v \in \{485, 927, 1067, 1205, 1243\}$ from $\{4, 4^*, 16^*, 22^*, 27^*\}$ to $3$
+(lowering the true known skew-Hadamard exponent from $4$ to $3$ for each of these five
+odd parts, as well as for $v = 1793$ at order $14{,}344 = 8 \cdot 1793$ via $k = 326, q = 43$).
+By Theorem~13 of \cite{DKOCS26} (Kumar \cite{Kumar26}, from Kiyasu--Yamada \cite{Yamada89}),
+the new skew Hadamard matrix of order $3880$ also implies a symmetric Hadamard matrix of
+order $31{,}036 = 4(7757 + 2)$ via the prime $q = 7757 \equiv 5 \pmod 8$.
+All certificates are embedded verbatim and independently verified bit-exact at full matrix
+order using a zero-floating-point C bitwise XOR verifier across every row and column pair.
+\end{abstract}
+
+\section{Main Results}
+
+A Hadamard matrix $H$ of order $n$ is a $\{\pm 1\}$-matrix satisfying $H H^{\mathsf{T}} = n I_n$.
+It is \emph{skew} if $H + H^{\mathsf{T}} = 2 I_n$ and \emph{symmetric} if $H = H^{\mathsf{T}}$.
+A \emph{skew-symmetric quaternary conference matrix} of order $k$ is a matrix $W = B + i D$
+with zero diagonal, off-diagonal entries in $\{\pm 1, \pm i\}$ (equivalently, $B, D \in \{0, \pm 1\}^{k\times k}$
+with disjoint supports summing to $J_k - I_k$), satisfying $W^{\mathsf{T}} = -W$ and
+$W W^* = (k - 1) I_k$.
+
+In the December~8, 2026 census of skew and symmetric Hadamard matrices up to order $10{,}000$
+\cite{DKOCS26}, Table~3 lists $k = 98$ as the smallest open order for skew-symmetric quaternary
+conference matrices (alongside the known orders from $p + 1$ with $p \equiv 5 \pmod 8$,
+circulant $G$-matrices, Kline's constructions \cite{Kline26a,Kline26b,Kline26c}, and Turyn's
+odd-power recursion \cite{Turyn71}). For every odd $v < 2500$ with no skew Hadamard matrix of
+order $4v$ known, Table~6 of \cite{DKOCS26} records the least exponent $s$ with a known skew
+Hadamard matrix of order $2^s v \le 10{,}000$; when no such order $\le 10{,}000$ is known,
+Table~6 instead prints in \emph{italics} (marked with an asterisk below) the least $s$ from
+Paley's construction ($2^s v - 1$ a prime power) or Kline's prime-power exponent bound,
+which may exceed the true least known exponent above $10{,}000$ (for example, Wallis's
+Theorem~3 already gives $16v = 2^4 v > 10{,}000$ for $v \in \{1067, 1205, 1243\}$).
+
+\begin{theorem}\label{thm:main}
+There exist skew-symmetric quaternary conference matrices of orders
+\[
+k \in \{98, 194, 226, 326, 482, 618\},
+\]
+each assembled from four circulant $\{\pm 1\}$-matrices of odd order $t = k/2$.
+Consequently, there exist skew Hadamard matrices of the five previously open orders
+below $10{,}000$:
+\[
+3880 = 8 \cdot 485,\qquad
+7416 = 8 \cdot 927,\qquad
+8536 = 8 \cdot 1067,\qquad
+9640 = 8 \cdot 1205,\qquad
+9944 = 8 \cdot 1243,
+\]
+as well as skew Hadamard matrices of order $k(q + 1)$ for every prime power $q \equiv 3 \pmod 4$,
+including $8 \cdot 1793 = 14{,}344$ (from $k = 326, q = 43$, lowering the known skew-Hadamard
+exponent for $v = 1793$ from $4$ to $3$).
+\end{theorem}
+
+\begin{corollary}
+Because $q = 2 \cdot 3880 - 3 = 7757$ is a prime satisfying $q \equiv 5 \pmod 8$,
+Theorem~13 of \cite{DKOCS26} (Kumar \cite{Kumar26}, from Kiyasu and Yamada \cite{Yamada89})
+applied to our skew Hadamard matrix of order $3880 = (q + 3)/2$ yields a symmetric Hadamard
+matrix of order $4(q + 2) = 31{,}036$.
+\end{corollary}
+
+Table~\ref{tab:summary} summarizes the resolved entries in \cite{DKOCS26}.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+Result & $t$ & $k$ & $q$ & Prior Table~3/6 & New & Discovery method \\
+\midrule
+$W_{98}$ (conf.) & $49$ & $98$ & --- & Table~3 smallest (98) & Exists & MITM ($\mathbb{Z}_{49}, C_3$, $0.2\text{ s}$) \\
+$\mathrm{SH}(3880) = 8 \cdot 485$ & $97$ & $194$ & $19$ & $v=485$: $\mathrm{sk}=4$ & $\mathrm{sk}=3$ & H200 Primal RRR ($70.85\text{ s}$) \\
+$\mathrm{SH}(7416) = 8 \cdot 927$ & $309$ & $618$ & $11$ & $v=927$: $\mathrm{sk}=4^*$ & $\mathrm{sk}=3$ & MITM ($\mathbb{Z}_{309}, C_{17}$, $0.05\text{ s}$) \\
+$\mathrm{SH}(8536) = 8 \cdot 1067$ & $97$ & $194$ & $43$ & $v=1067$: $\mathrm{sk}=16^*$ & $\mathrm{sk}=3$ & H200 Primal RRR ($k=194$) \\
+$\mathrm{SH}(9640) = 8 \cdot 1205$ & $241$ & $482$ & $19$ & $v=1205$: $\mathrm{sk}=22^*$ & $\mathrm{sk}=3$ & MITM ($\mathbb{Z}_{241}, C_{15}$, $0.81\text{ s}$) \\
+$\mathrm{SH}(9944) = 8 \cdot 1243$ & $113$ & $226$ & $43$ & $v=1243$: $\mathrm{sk}=27^*$ & $\mathrm{sk}=3$ & MITM ($0.35\text{ s}$) / RRR ($0.08\text{ s}$) \\
+\midrule
+$\mathrm{SH}(14344) = 8 \cdot 1793$ & $163$ & $326$ & $43$ & $v=1793$: $\mathrm{sk}=4^*$ & $s=3$ ($>10^4$) & MITM ($\mathbb{Z}_{163}, C_9$, $12.83\text{ s}$) \\
+\bottomrule
+\end{tabular}
+\caption{Summary of new skew-symmetric quaternary conference matrices and resolved skew Hadamard
+orders. Asterisks mark italic entries in Table~6 of \cite{DKOCS26}, indicating that no skew
+Hadamard matrix of order $2^s v \le 10{,}000$ was previously known.}
+\label{tab:summary}
+\end{table}
+
+\section{Algebraic Construction}
+
+We record the explicit block assembly used in our independent verifier so that every matrix
+in Theorem~\ref{thm:main} can be reconstructed solely from the sequences in Section~\ref{sec:certs}.
+
+\begin{proposition}[Assembly of $W = B + i D$ of order $2t$]\label{prop:conf}
+Let $A_1, A_2, A_3, A_4$ be circulant $\{\pm 1\}$-matrices of odd order $t$ (with
+$(A_r)_{i,j} = a_r((j-i)\bmod t)$) such that $X_1 := A_1 - I_t$ and $X_2 := A_2 - I_t$ are
+skew-symmetric and $\sum_{r=1}^4 A_r A_r^{\mathsf{T}} = 4t I_t$. Let $R$ be the reversal
+permutation matrix $R_{i,j} = \delta_{i+j \equiv 0 \pmod t}$. Define
+\[
+B_1 = \tfrac{1}{2}(X_1 + X_2),\quad
+D_1 = \tfrac{1}{2}(X_1 - X_2),\quad
+B_2 = \tfrac{1}{2}(A_3 + A_4 R),\quad
+D_2 = \tfrac{1}{2}(A_3 - A_4 R),
+\]
+and set
+\[
+B = \begin{pmatrix} B_1 & B_2 \\ -B_2^{\mathsf{T}} & -D_1 \end{pmatrix}, \qquad
+D = \begin{pmatrix} D_1 & D_2 \\ -D_2^{\mathsf{T}} & -B_1 \end{pmatrix}.
+\]
+Then $W = B + i D$ is a skew-symmetric quaternary conference matrix of order $k = 2t$.
+\end{proposition}
+
+\begin{proof}
+Since $X_1, X_2$ are skew-symmetric with zero diagonal and $\pm 1$ off-diagonal,
+$B_1, D_1 \in \{0, \pm 1\}^{t \times t}$ are skew-symmetric with disjoint supports summing to
+$J_t - I_t$. Likewise $B_2, D_2 \in \{0, \pm 1\}^{t \times t}$ have disjoint supports summing
+to $J_t$. Hence $B^{\mathsf{T}} = -B$, $D^{\mathsf{T}} = -D$, $W_{ii} = 0$, and
+$W_{ij} \in \{\pm 1, \pm i\}$ for $i \neq j$.
+
+We verify $W W^* = (B B^{\mathsf{T}} + D D^{\mathsf{T}}) + i(D B^{\mathsf{T}} - B D^{\mathsf{T}}) = (2t-1) I_{2t}$.
+Using $R^2 = I_t$, $R^{\mathsf{T}} = R$, $R M R = M^{\mathsf{T}}$ for any circulant $M$,
+and $X_r X_r^{\mathsf{T}} = A_r A_r^{\mathsf{T}} - I_t$ (since $A_r + A_r^{\mathsf{T}} = 2 I_t$):
+\begin{itemize}
+\item \emph{Diagonal blocks:} The $(1,1)$ real part is
+$B_1 B_1^{\mathsf{T}} + D_1 D_1^{\mathsf{T}} + B_2 B_2^{\mathsf{T}} + D_2 D_2^{\mathsf{T}}
+= \tfrac{1}{2}(X_1 X_1^{\mathsf{T}} + X_2 X_2^{\mathsf{T}} + A_3 A_3^{\mathsf{T}} + A_4 A_4^{\mathsf{T}})
+= (2t - 1) I_t$.
+For the $(1,1)$ imaginary part, $D_1 B_1^{\mathsf{T}} = -D_1 B_1 = -B_1 D_1 = B_1 D_1^{\mathsf{T}}$,
+while $D_2 B_2^{\mathsf{T}} = \tfrac{1}{4}(A_3 A_3^{\mathsf{T}} - A_4 A_4^{\mathsf{T}})
++ \tfrac{1}{4}(A_3 R A_4^{\mathsf{T}} - A_4 R A_3^{\mathsf{T}})$.
+Since $R A_r^{\mathsf{T}} = A_r R$ and $A_3, A_4$ commute, the cross term vanishes, leaving
+a symmetric matrix; hence $D_2 B_2^{\mathsf{T}} - B_2 D_2^{\mathsf{T}} = 0$. The $(2,2)$
+block follows identically, using $A_r^{\mathsf{T}} A_r = A_r A_r^{\mathsf{T}}$,
+$R A_4^{\mathsf{T}} A_4 R = A_4 A_4^{\mathsf{T}}$, and
+$R A_4^{\mathsf{T}} A_3 = (A_4^{\mathsf{T}} A_3)^{\mathsf{T}} R = A_3^{\mathsf{T}} A_4 R$
+so that the cross term of $D_2^{\mathsf{T}} B_2$ likewise vanishes.
+\item \emph{Off-diagonal $(1,2)$ block:} The real part is
+$-(B_1 B_2 + D_1 D_2) + (B_2 D_1 + D_2 B_1) = -\tfrac{1}{2}(X_1 A_3 + X_2 A_4 R)
++ \tfrac{1}{2}(A_3 X_1 - A_4 R X_2) = 0$, because $R X_2 = X_2^{\mathsf{T}} R = -X_2 R$ and
+circulants commute. The imaginary part is
+$(B_1 D_2 - D_1 B_2) + (D_2 D_1 - B_2 B_1) = \tfrac{1}{2}(X_2 A_3 - X_1 A_4 R)
++ \tfrac{1}{2}(-A_3 X_2 - A_4 R X_1) = 0$, using $R X_1 = -X_1 R$.
+\end{itemize}
+\end{proof}
+
+\noindent\textbf{Theorem~4 Plug-in (Kline \cite{Kline26a,Kline26b} / Pender \cite{Pender20}).}
+For any prime power $q \equiv 3 \pmod 4$, let $\chi$ be the quadratic character on $\mathbb{F}_q$
+and index $\mathbb{P}^1(\mathbb{F}_q) = \mathbb{F}_q \cup \{\infty\}$ by homogeneous
+representatives $v_x = (x, 1)$ ($x \in \mathbb{F}_q$) and $v_\infty = (1, 0)$. Define the skew Paley matrix
+$A = I_{q+1} + Q$, where $Q_{i,j} = \chi(\det(v_i, v_j))$ (so $Q_{\infty, x} = +1$,
+$Q_{x, \infty} = -1$, and $Q_{x, y} = \chi(x - y)$). Let $R_q$ be the signed permutation
+for $x \mapsto -x$ with $(R_q)_{x, -x} = +1$ and $(R_q)_{\infty, \infty} = -1$, and let
+$C_q$ be the signed permutation induced by $\bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\bigr) \in \mathrm{SL}(2, \mathbb{F}_q)$
+via $(C_q)_{x, -1/x} = \chi(x)$ ($x \neq 0$), $(C_q)_{0, \infty} = -1$, $(C_q)_{\infty, 0} = +1$.
+Setting $S = R_q A$ and $T = C_q R_q A$ gives skew $A$ and symmetric $S, T$ satisfying
+$A A^{\mathsf{T}} = S^2 = T^2 = (q+1) I_{q+1}$, $A S^{\mathsf{T}} = S A^{\mathsf{T}}$,
+$A T^{\mathsf{T}} = T A^{\mathsf{T}}$, and $S T^{\mathsf{T}} = -T S^{\mathsf{T}}$.
+Then
+\[
+H = I_k \otimes A + B \otimes S + D \otimes T
+\]
+is a skew Hadamard matrix of order $k(q + 1)$.
+
+\section{Computational Search and Independent Verification}
+
+All six quadruples $(a_1, a_2, a_3, a_4)$ are invariant under an odd-order multiplicative
+subgroup $U \le \mathbb{Z}_t^*$, reducing the autocorrelation condition $\sum_{r=1}^4 P_{a_r}(d) = 0$
+($d \neq 0$) to $n_{\mathrm{lag}} = (n_{\mathrm{orb}} - 1)/2$ independent lags:
+\begin{itemize}
+\item \textbf{Exact meet-in-the-middle ($8$--$10$ lags):} For $t \in \{49, 113, 163, 241, 309\}$,
+row-sum filtering $s_3^2 + s_4^2 = 4t - 2$ (and exact $\mathbb{Z}_3$-quotient filtering for
+$t = 309 = 3 \cdot 103$) allows exact CPU meet-in-the-middle search in $0.05$--$12.83\text{ s}$.
+\item \textbf{Primal Elser RRR on NVIDIA H200 ($16$ lags, $t = 97$):} For $t = 97$ with
+$U = C_3$ ($n_{\mathrm{orb}} = 33$, $n_{\mathrm{lag}} = 16$, $98$ binary variables), we
+applied Primal (discrete-first) Unconstrained Elser Reflect--Reflect--Relax (RRR)
+$x \leftarrow x + \beta(P_F(2 P_A(x) - x) - P_A(x))$ in weighted orbit coordinates
+($x_{r,0} \in \{\pm 1\}$, $x_{r,i} \in \{\pm \sqrt{u}\}$ for $i \ge 1$) with the exact
+orthonormal orbit-DFT matrix $Q$ ($Q Q^{\mathsf{T}} = I_{33}$). Here $P_A$ projects
+$A_3, A_4$ entrywise by sign and projects each opposite orbit pair $(x_{o_1}, x_{o_2})$ of
+skew $A_1, A_2$ onto $\pm(\sqrt{u}, -\sqrt{u})$ via $\operatorname{sgn}(x_{o_1} - x_{o_2})$
+(with $x_0 = +1$ fixed). Equivalently, in unnormalized DFT coordinates $\widehat{A}_r$,
+$P_F$ pins $\operatorname{Re}(\widehat{A}_1) = \operatorname{Re}(\widehat{A}_2) = 1$ while
+projecting the remaining $6$ spectral coordinates at each nonzero frequency onto the
+$6$-sphere of radius $\sqrt{4t - 2}$ (scaled by $\sqrt{2u/t}$ in orthonormal $Q$-coordinates)
+and projecting the DC components $(\widehat{A}_3(0), \widehat{A}_4(0))$ onto the circle of
+radius $\sqrt{4t - 2}$ (scaled by $1/\sqrt{t}$). With $16{,}384$ parallel trajectories across
+$\beta \in \{0.42, 0.46, 0.50, 0.54, 0.58\}$ using batched \texttt{cuBLAS} GEMMs on a single
+H200 GPU, trajectory~7000 ($\beta = 0.42$) converged to an exact solution at step $529{,}580$
+($70.85\text{ s}$, $8.68 \times 10^9$ trajectory-steps). No completeness claim is made for
+this heuristic search; only the existence established by the verified certificate is claimed.
+\end{itemize}
+
+\noindent\textbf{Independent bit-exact verification.}
+A standalone script (\texttt{verify\_all.py}) parses the sequences directly from this
+\LaTeX{} source, checks exact integer periodic autocorrelation in Python, checks all Pender
+identities on $(A, S, T)$, and compiles a zero-floating-point C OpenMP program that explicitly
+materializes both $W$ ($k \times k$) and $H$ ($N \times N$) and verifies $W^{\mathsf{T}} = -W$,
+$W W^* = (k-1) I_k$, $H \in \{\pm 1\}^{N \times N}$, $H + H^{\mathsf{T}} = 2 I_N$, and exact
+bitwise XOR popcount orthogonality across all $N(N-1)/2$ row pairs and all $N(N-1)/2$ column
+pairs (up to $102{,}867{,}996$ pairs each for $N = 14{,}344$), with zero violations in every case.
+
+\section{Certificates}\label{sec:certs}
+
+Each string below encodes a length-$t$ sequence over $\{\pm 1\}$ with \texttt{+} denoting $+1$
+and \texttt{-} denoting $-1$, indexed $0, 1, \dots, t-1$. Wrapped continuation lines are
+concatenated without spaces.
+
+\subsection*{Certificate for $t = 49$ ($k = 98$)}
+\noindent Group and method: $\mathbb{Z}_{49}$, $U = C_3 = \{1, 18, 30\}$ (8 lags; exact MITM, $0.2\text{ s}$).
+\begin{verbatim}
+# CERT t=49 k=98 (sol_k98_z49.txt)
+A1=++-+++---+---+-++-+--+++-+---++-+--+-+++-+++---+-
+A2=+--+-+++-++--+++---+-----+++++-+++---++--+---+-++
+A3=-+++++++++++-+++--+---++-+--+-+--+--+-+--+--+-++-
+A4=++--+-+++-+-+++--+++++++----++++++-+-++---+-+-+++
+\end{verbatim}
+
+\subsection*{Certificate for $t = 97$ ($k = 194$)}
+\noindent Group and method: $\mathbb{Z}_{97}$, $U = C_3$ (16 lags; H200 Primal Elser RRR, $\beta=0.42$, $70.85\text{ s}$).
+\begin{verbatim}
+# CERT t=97 k=194 (sol_k194_z97.txt)
+A1=+++-++-+--++--+---+---++-+--++++-+-+---+-+-+++--+-++---+-+-+++-+-+----
+   ++-+--+++-+++-++--++-+--+--
+A2=+++------+-+++-+-+-+--+++++--+--+-++-++-+++--+++-+---++---+--+--+-++-++-
+   ----++-+-+-+---+-++++++--
+A3=+---++-+-+--+-+---+----++----+-++---+-++---+++++++++-+++-++-+-+++++--+-
+   +------++--+--+-+--+--+--+
+A4=-----++-----+++-++++--++---+-+-++--------+---++++----+++-++--------+----
+   +--++++--+++------++++-+-
+\end{verbatim}
+
+\clearpage
+\subsection*{Certificate for $t = 113$ ($k = 226$)}
+\noindent Group and method: $\mathbb{Z}_{113}$, $U = C_7$ (8 lags; exact MITM, $0.35\text{ s}$; Primal RRR, $0.08\text{ s}$).
+\begin{verbatim}
+# CERT t=113 k=226 (sol_k226_z113.txt)
+A1=+---+++++--++-++--++-+-+---+-+------++-+++----------++-+-+-+--
+   ++++++++++---+--++++++-+-+++-+-+--++--+--++-----+++
+A2=++-+-+--+-++--++++++----+--++-+---+-+++--+++-+++++--+++--++---++-----+--
+   -++---+-+++-+--++-++++------++--+-++-+-+-
+A3=++---++---+--+--+++++-+-++-++-+--+-+-+++++++-+++-+-++-++--++-++---+++-
+   +++++++-+-+-----+-++-+-++++---+--+--++++---
+A4=++-+-++-+-+++-++++-+-+-++--++++---+-+++---++-+++++---+++-++----+-+-+++-
+   +-++---+++++-+--+-++-++--+----+--+-++-+++-
+\end{verbatim}
+
+\subsection*{Certificate for $t = 163$ ($k = 326$)}
+\noindent Group and method: $\mathbb{Z}_{163}$, $U = C_9$ (9 lags; exact MITM, $12.83\text{ s}$).
+\begin{verbatim}
+# CERT t=163 k=326 (sol_k326_z163.txt)
+A1=+++-++-+++---+++++------+--++--+-++--++++--+-+--++-+-+-++-+--------+-+-
+   ++---+---++--+++-+++--+-+-++++++++-+--+-+-+--++-+-++----++--+-++--++-
+   ++++++-----+++---+--+--
+A2=++++-+++---+++-----++++-++-+-+-+-----++-+-+-++--+-++++----+------+-+--+-
+   ++--++--+-+-++--++--+-++-+-++++++-++++----+-++--+-+-+--+++++-+-+-+--+---
+   -+++++---+++---+---
+A3=-++--+-+--+-++----+-----+-++---++--++++-+++-+++++-++-++--++-+++++-+++---
+   +-+++--++--+++-+++-+---+++-++++++-++-+--+--++++---+---++++++++--++-++---
+   -+-+--+--++-+-+--+-
+A4=++-+--+-++++----+++++++++++-+++-++++--+-++---------++++-+-++--++-++-+-+-
+   -+++-+++--+-+++-+--++-+++++-+---++--+-+-+++----+++-+++-----+-+-+--+++++-
+   -++-++-+---+-+-+--+
+\end{verbatim}
+
+\subsection*{Certificate for $t = 241$ ($k = 482$)}
+\noindent Group and method: $\mathbb{Z}_{241}$, $U = C_{15}$ (8 lags; exact MITM, $0.81\text{ s}$).
+\begin{verbatim}
+# CERT t=241 k=482 (sol_k482_z241.txt)
+A1=+--+--+---+++++-++--+--+-++++---+++-+++-++---+-+-++--+-+--++---+++++-
+   +++++----+-+++++++-+-+--+-+-----++-+-+--+-++-+++-+--++-+---+--+-++-+-+--
+   +++++-+-++-+-+-------+-++++-----+-----+++--++-+-++--+-+-+++--+---+---
+   +++----+-++-++--+-----+++-++-++
+A2=+++--++++------+--+--++-+++-++++--+---+-+-----+-+-----++-----+-++-+-----
+   --++++++--+++--+++++-++---+-+-+--++-+++--+-+--+++---++-+-++---+--++-+-+-
+   +++--+-----++---++------+++++++-+--+-+++++--+++++-+-+++++-+-+++-++----+-
+   --+--++-++-++++++----++--
+A3=++---+--+---++++-+++----+-++++---+++--++--+++--+-++++-++++---+++--+-++-
+   +---+-++-+---+--++--+++++--++++++-----+-+-+-+-+-+++--+-+-+---+-----++--
+   +-----++--++---+--++-++-++-----+-+--+++--++++--++++-++-+++--++-+++--+-
+   ++++---++-++-+---+-+-+--+----
+A4=+-+--+-++-++-++-++++-+++--+-++++-++-++-+--+-+-+-+--+------+--+++-++--
+   +++-+++++-+-+---++--+--++-+---+-+-+++--+-+++++-----+-+--+-+-+++----+++-
+   ++++--+++++-+-+++----+---+-++++++-+++-++--+----++-+++-++++-++-+-+--++++-
+   -+++-++++++-+-+++++---+---+-+
+\end{verbatim}
+
+\subsection*{Certificate for $t = 309$ ($k = 618$)}
+\noindent Group and method: $\mathbb{Z}_{309} \cong \mathbb{Z}_3 \times \mathbb{Z}_{103}$, $U = C_{17}$ (10 lags; exact MITM, $0.05\text{ s}$).
+\begin{verbatim}
+# CERT t=309 k=618 (sol_k618_z309.txt)
+A1=+---+-++++----++++-+---+-+--+-+-++--+-+----+--+-+++-+-+++++----+--+-----
+   +--+--+-+++-++-+-+-+++-+-++-----+--+-+++-+--+++-++-+-++-------++++++++--
+   ---+---+-+-+-+-+++-+++++--------+++++++--+-+--+---++-+---+-++-+++++--+-
+   +---+-+-+--+---+-++-++-+++++-++-++++-----+-+---+-++-++++-+-++--+-+-++-+-
+   +++-+----++++----+-+++
+A2=+++-+-++++--+++-----++-+--+--++---++----++--++--+--++-+--+++-++-+-+++-+-
+   +-++++++-++++--++--+-+--+--+++--+---+--++-++++++--+++-+-+--+-+--++++----
+   --+++++-+-+-+-+-----++++++----++-+-++-+-+---++------+--++-+++-++---++-
+   ++-+-++--++----+------+-+-+---+-+--+---++-+--++-++--++--++++--+++--++-
+   ++-+--+++++---++----+-+--
+A3=-++-++++-+-+-+---++-------+--++-+-+---+-++-----++-+-+++-++++++--+++++-
+   +++--++-+++++++-++++-+++-+--+-+--+-+-+--++++-+-+++--+++++-++-++++-+-+++-
+   -++--+++--+-++--+--++--++--+++-+-+++--+---+++----+--+-++-++-+-+-++-+-+--
+   +--+++++++++-+-+++-++---+++-+-++--++-+++-+++-+-++---++-+++---+-+----+--
+   +-----++---+-+---+++++-+
+A4=+-++++-++--+--+++-++---+++++++---+--+--++++---++-+--++-+--+++--+-+-
+   +++++----------++--+-+-++-----+----++++---------++-+++++-+---++-++--+++-
+   +-+-++---++--+++---++--+++-++--++-+-----+--++--+----++--+--++++++--+-+-
+   ++-+-++++---++++-++--++-+++++----++--+---+++-+++++-++-+++----++-+--+++--
+   -----+++--+----++++-++++---
+\end{verbatim}
+
+\begin{thebibliography}{9}
+
+\bibitem{DKOCS26}
+D.~\v{Z}. \DJ okovi\'c, I.~S. Kotsireas, K.~Kumar, P.~\'O~Cath\'ain, and J.~Seberry.
+\newblock Skew and symmetric Hadamard matrices.
+\newblock \texttt{arXiv:2612.12658v1} [math.CO], 8 December 2026.
+
+\bibitem{Kline26a}
+J.~Kline.
+\newblock Real skew Hadamard matrices from quaternary conference matrices.
+\newblock Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24750060}.
+
+\bibitem{Kline26b}
+J.~Kline.
+\newblock Odd powers of skew-symmetric quaternary conference matrices.
+\newblock Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24759475}.
+
+\bibitem{Kline26c}
+J.~Kline.
+\newblock Skew Hadamard matrices of orders 6424 and 9928.
+\newblock Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24765370}.
+
+\bibitem{Kumar26}
+K.~Kumar.
+\newblock New families and orders of skew-Hadamard and symmetric Hadamard matrices.
+\newblock Manuscript, 2026. \url{https://github.com/vatskishan03/Hadamard}.
+
+\bibitem{Pender20}
+T.~Pender.
+\newblock Balanced group matrices: Theory and applications.
+\newblock Thesis, University of Lethbridge, 2020.
+
+\bibitem{Turyn71}
+R.~J. Turyn.
+\newblock On $C$-matrices of arbitrary powers.
+\newblock \emph{Canad. J. Math.}, 23:531--535, 1971.
+
+\bibitem{Yamada89}
+M.~Yamada.
+\newblock Some new series of Hadamard matrices.
+\newblock \emph{J. Austral. Math. Soc. Ser. A}, 46(3):371--383, 1989.
+
+\end{thebibliography}
+
+\end{document}

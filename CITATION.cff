@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these certificates or verification programs."
+title: "New Skew-Symmetric Quaternary Conference Matrices and Five Skew Hadamard Matrices of Orders Below 10,000"
+repository-code: "https://github.com/ai-celeris/hadamard-skew-kline"
+authors:
+  - family-names: Clark
+    given-names: Jesse
+    affiliation: Celeris AI
+preferred-citation:
+  type: unpublished
+  title: "New Skew-Symmetric Quaternary Conference Matrices and Five Skew Hadamard Matrices of Orders Below 10,000"
+  authors:
+    - family-names: Clark
+      given-names: Jesse
+      affiliation: Celeris AI
+  year: 2026
+  notes: "Preprint, December 2026"

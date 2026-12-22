@@ -1,0 +1,14 @@
+/build/
+/dist/
+.venv/
+__pycache__/
+*.pyc
+*.npy
+*.i8
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.toc
